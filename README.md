@@ -203,3 +203,15 @@ docker compose up --build
 # Autor
 
 Desarrollado por Brian.
+
+## Datos de ejemplo
+
+El archivo `datos-ejemplo.sql` contiene aseguradoras, pacientes y casos ficticios, catálogo, cuentas, procedimientos y glosas de prueba. Los valores y códigos no son oficiales.
+
+En una instalación nueva, inicia el sistema y espera a que el backend cree las tablas. Desde la raíz del repositorio carga el archivo una sola vez, únicamente en una base de prueba vacía:
+
+```bash
+docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 --single-transaction' < datos-ejemplo.sql
+```
+
+El archivo no incluye usuarios ni contraseñas. Para entrar, crea credenciales propias en `http://localhost:8000/docs` mediante `POST /auth/create-user`: usa el rol `admin` para el administrador y `aseguradora` para cada aseguradora. Los IDs de aseguradora de estos datos son 1 (Mapfre), 2 (Seguros Bolívar), 3 (Seguros Colpatria) y 4 (Sura). Asigna el ID correspondiente a cada usuario de aseguradora y conserva sus credenciales localmente.
