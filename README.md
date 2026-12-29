@@ -112,12 +112,14 @@ docker compose up --build
 # Ejecutar en segundo plano
 
 ```bash
-docker compose up -d --build
+docker compose up -d --build --wait
 ```
 
 ---
 
 # Acceder al proyecto
+
+Compose espera a PostgreSQL antes de iniciar FastAPI. El frontend arranca cuando la API responde. Desde el equipo anfitrión, PostgreSQL usa el puerto 5433. Dentro de Docker, FastAPI se conecta a db:5432.
 
 ## Frontend
 

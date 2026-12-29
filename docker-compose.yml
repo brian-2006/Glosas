@@ -13,6 +13,11 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
     ports:
       - "5433:5432"
 
@@ -30,7 +35,16 @@ services:
       - "8000:8000"
 
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
 
     volumes:
       - ./BackEnd:/BackEnd
@@ -55,7 +69,8 @@ services:
       - "5173:5173"
 
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
 
     volumes:
       - ./FrontEnd:/FrontEnd
