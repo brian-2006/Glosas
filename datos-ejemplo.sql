@@ -133,3 +133,11 @@ SELECT pg_catalog.setval('public.procedimiento_id_seq', 6, true);
 --
 -- PostgreSQL database dump complete
 --
+
+-- Cuentas ficticias de acceso para instalaciones locales de demostración.
+INSERT INTO public.usuario (nombre, email, password, rol, id_aseguradora) VALUES
+    ('Administración Demo', 'admin@example.test', 'GlosasDemo-2026!', 'admin', NULL),
+    ('Mapfre Demo', 'mapfre@example.test', 'GlosasDemo-2026!', 'aseguradora', 1),
+    ('Seguros Bolívar Demo', 'bolivar@example.test', 'GlosasDemo-2026!', 'aseguradora', 2),
+    ('Seguros Colpatria Demo', 'colpatria@example.test', 'GlosasDemo-2026!', 'aseguradora', 3),
+    ('Sura Demo', 'sura@example.test', 'GlosasDemo-2026!', 'aseguradora', 4);

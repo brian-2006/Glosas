@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 297" role="img" aria-labelledby="title">
+<title id="title">Iniciar sesión · guía ilustrada de Glosas</title>
+<style>text{font-family:system-ui,sans-serif} .heading{font-size:26px;font-weight:700;fill:#172b4d} .caption{font-size:14px;font-weight:600;fill:#47607d} .value{font-size:17px;fill:#172b4d} .inverse{font-size:16px;font-weight:650;fill:white}</style>
+<rect width="780" height="297" rx="14" fill="#eaf1fa"/>
+<path d="M14 0H766Q780 0 780 14V47H0V14Q0 0 14 0" fill="#1762a5"/>
+<text x="25" y="30" class="inverse">Glosas</text>
+<text x="755" y="30" class="inverse" text-anchor="end">Administración</text>
+<rect x="22" y="65" width="736" height="214" rx="10" fill="white"/>
+<text x="48" y="103" class="heading">Iniciar sesión</text>
+<rect x="48" y="116" width="684" height="51" rx="6" fill="#f4f7fb" stroke="#dbe5ef"/>
+<text x="63" y="134" class="caption">Correo electrónico</text>
+<text x="63" y="155" class="value">admin@example.test</text>
+<rect x="48" y="175" width="684" height="51" rx="6" fill="#f4f7fb" stroke="#dbe5ef"/>
+<text x="63" y="193" class="caption">Contraseña</text>
+<text x="63" y="214" class="value">••••••••••••••••</text>
+<rect x="48" y="239" width="235" height="37" rx="6" fill="#1762a5"/>
+<text x="165" y="263" class="inverse" text-anchor="middle">Iniciar sesión</text>
+</svg>
